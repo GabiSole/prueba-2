@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Semana 1 - Comunicación Efectiva</title>
+    <style>
+        :root {
+            --verde-principal: #008453;
+            --verde-oscuro: #005937;
+            --verde-claro: #e6f3ed;
+            --verde-exito: #2e7d32;
+            --rojo-error: #c62828;
+            --gris-fondo: #f4f7f5;
+            --gris-texto: #333333;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--gris-fondo);
+            color: var(--gris-texto);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .contenedor {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--verde-principal);
+            color: var(--blanco);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .tarjeta-pregunta {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--verde-principal);
+        }
+
+        .contenedor-imagen {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #eee;
+        }
+
+        .contenedor-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .encabezado-pregunta {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .texto-pregunta {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .boton-audio {
+            background-color: var(--verde-principal);
+            color: var(--blanco);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+        }
+
+        .boton-audio:hover {
+            background-color: var(--verde-oscuro);
+        }
+
+        .boton-audio svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .opciones-lista {
+            list-style: none;
+        }
+
+        .opcion-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .opcion-item:hover {
+            background-color: var(--verde-claro);
+            border-color: var(--verde-principal);
+        }
+
+        .opcion-item label {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+            padding-left: 10px;
+        }
+
+        .opcion-item input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--verde-principal);
+            width: 18px;
+            height: 18px;
+        }
+
+        .boton-audio-mini {
+            background-color: transparent;
+            color: var(--verde-principal);
+            border: 1px solid var(--verde-principal);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .boton-audio-mini:hover {
+            background-color: var(--verde-principal);
+            color: var(--blanco);
+        }
+
+        .boton-audio-mini svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .seccion-acciones {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+
+        .boton-validar {
+            background-color: var(--verde-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.2s;
+        }
+
+        .boton-validar:hover {
+            background-color: var(--verde-oscuro);
+        }
+
+        .resultado-recuadro {
+            background-color: var(--blanco);
+            border: 2px solid var(--verde-principal);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .resultado-titulo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .resultado-puntaje {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--verde-principal);
+            margin-bottom: 10px;
+        }
+
+        .feedback-contenedor {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback-correcto {
+            background-color: #e8f5e9;
+            color: var(--verde-exito);
+            border: 1px solid #a5d6a7;
+        }
+
+        .feedback-incorrecto {
+            background-color: #ffebee;
+            color: var(--rojo-error);
+            border: 1px solid #ef9a9a;
+        }
+
+        .opcion-correcta-resaltada {
+            background-color: #e8f5e9 !important;
+            border-color: var(--verde-exito) !important;
+        }
+
+        .opcion-incorrecta-resaltada {
+            background-color: #ffebee !important;
+            border-color: var(--rojo-error) !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <header>
+        <h1>Cuestionario Semana 1</h1>
+        <p>Evaluación Diagnóstica y Formativa - Comunicación Efectiva</p>
+    </header>
+
+    <form id="formulario-cuestionario">
+        <div class="tarjeta-pregunta" data-id="1" data-clave="C">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1552581234-2612b75d8953?auto=format&fit=crop&q=80&w=800" alt="Supervisor con actitud contradictoria">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p1-texto">1. Un supervisor le dice a su equipo: “Estoy muy satisfecho con los resultados”, pero mantiene los brazos cruzados, no hace contacto visual y su tono de voz es cortante. ¿Qué principio de comunicación se está vulnerando primordialmente?</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p1-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta1" value="A"><span id="p1-oA">A. La escucha activa, ya que el emisor no está atendiendo a sus receptores.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p1-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta1" value="B"><span id="p1-oB">B. La bidireccionalidad, porque el supervisor está dando una orden encubierta.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p1-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta1" value="C"><span id="p1-oC">C. La claridad, debido a la falta de coherencia entre el mensaje verbal y el no verbal.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p1-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta1" value="D"><span id="p1-oD">D. La asertividad, porque no está defendiendo sus derechos con respeto.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p1-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-1"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="2" data-clave="A">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1584515933487-780216b2995c?auto=format&fit=crop&q=80&w=800" alt="Médico explicando diagnóstico formal">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p2-texto">2. Un médico explica un diagnóstico complejo a un paciente utilizando terminología técnica rigurosa y manteniendo una distancia formal. ¿Qué tipo de relación y uso del lenguaje se evidencia según el material?</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p2-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta2" value="A"><span id="p2-oA">A. Asimétrica con lenguaje formal y cuidado de la sintaxis.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p2-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta2" value="B"><span id="p2-oB">B. Simétrica asimilada con registro culto informal.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p2-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta2" value="C"><span id="p2-oC">C. Simétrica con lenguaje afectivo.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p2-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta2" value="D"><span id="p2-oD">D. Complementaria con lenguaje coloquial simplificado.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p2-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-2"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="3" data-clave="D">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=800" alt="Conferencista en salón solemne">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p3-texto">3. Según el modelo de Hymes, si un conferencista ajusta su discurso porque la audiencia está compuesta por expertos de la tercera edad en un salón solemne, ¿qué elementos del esquema comunicativo está priorizando?</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p3-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta3" value="A"><span id="p3-oA">A. Clave y Las cosas del decir.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p3-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta3" value="B"><span id="p3-oB">B. Instrumentos y Finalidades.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p3-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta3" value="C"><span id="p3-oC">C. Normas y Género.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p3-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta3" value="D"><span id="p3-oD">D. Participantes y Situación.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p3-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-3"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="4" data-clave="D">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" alt="Receptor asintiendo con la cabeza">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p4-texto">4. Un receptor que asiente con la cabeza y mantiene una expresión facial de asombro mientras escucha una noticia impactante, está poniendo en práctica:</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p4-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta4" value="A"><span id="p4-oA">A. La simetría comunicacional.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p4-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta4" value="B"><span id="p4-oB">B. La asertividad equilibrada.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p4-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta4" value="C"><span id="p4-oC">C. La claridad no verbal.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p4-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta4" value="D"><span id="p4-oD">D. La escucha activa y afectiva.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p4-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-4"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="5" data-clave="C">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1516534775068-ba3e84589d90?auto=format&fit=crop&q=80&w=800" alt="Amigo consolando a otro">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p5-texto">5. Alguien que escucha a un amigo llorar por una pérdida y le dice: “No llores, yo que tú me distraería con el trabajo”, está fallando en el pilar de la empatía porque:</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p5-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta5" value="A"><span id="p5-oA">A. No está siendo claro en su mensaje verbal.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p5-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta5" value="B"><span id="p5-oB">B. Está interrumpiendo el silencio con una solución lógica.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p5-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta5" value="C"><span id="p5-oC">C. Está dando consejos de experto en lugar de solo escuchar y conectar.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p5-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta5" value="D"><span id="p5-oD">D. Está utilizando una relación asimétrica para manipular al amigo.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p5-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-5"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="6" data-clave="D">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800" alt="Pareja decidiendo equitativamente">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p6-texto">6. En una relación de pareja donde ambos deciden las tareas del hogar por igual, se establece una relación de tipo:</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p6-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta6" value="A"><span id="p6-oA">A. Complementaria primaria.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p6-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta6" value="B"><span id="p6-oB">B. Asimétrica afectiva.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p6-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta6" value="C"><span id="p6-oC">C. Escalada complementaria.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p6-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta6" value="D"><span id="p6-oD">D. Simétrica.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p6-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-6"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="7" data-clave="C">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" alt="Interacciones en entorno digital">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p7-texto">7. En la era digital, según la introducción del texto, ¿qué cambio fundamental se observa en las interacciones sociales?</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p7-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta7" value="A"><span id="p7-oA">A. Ya no es necesario aprender una lengua para desenvolverse en el entorno.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p7-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta7" value="B"><span id="p7-oB">B. La comunicación efectiva ya no es un desafío gracias a la tecnología.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p7-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta7" value="C"><span id="p7-oC">C. Las relaciones probablemente se darán primero en línea antes que en persona.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p7-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta7" value="D"><span id="p7-oD">D. El lenguaje escrito ha sido totalmente reemplazado por mensajes de audio.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p7-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-7"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="8" data-clave="A">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Persona segura expresándose asertivamente">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p8-texto">8. Si una persona se siente segura de sus posibilidades y dice lo que piensa sin imponerse ni dañar a otros, Zayas Agüero diría que posee:</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p8-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta8" value="A"><span id="p8-oA">A. Asertividad.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p8-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta8" value="B"><span id="p8-oB">B. Empatía cognitiva.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p8-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta8" value="C"><span id="p8-oC">C. Una alta capacidad de persuasión.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p8-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta8" value="D"><span id="p8-oD">D. Dominio comunicativo formal.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p8-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-8"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="9" data-clave="C">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1542744094-3a31f103e35f?auto=format&fit=crop&q=80&w=800" alt="Gerente amenazando o bloqueando comunicación">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p9-texto">9. Un gerente que utiliza amenazas para que sus empleados cumplan una meta está incurriendo en una conducta que:</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p9-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta9" value="A"><span id="p9-oA">A. Facilita la asimetría complementaria necesaria.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p9-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta9" value="B"><span id="p9-oB">B. Utiliza el objetivo de persuadir de forma agresiva.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p9-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta9" value="C"><span id="p9-oC">C. Bloquea la comunicación interpersonal.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p9-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta9" value="D"><span id="p9-oD">D. Fomenta la escalada simétrica del equipo.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p9-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-9"></div>
+        </div>
+
+        <div class="tarjeta-pregunta" data-id="10" data-clave="D">
+            <div class="contenedor-imagen">
+                <img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80&w=800" alt="Interlocutor mostrando empatía">
+            </div>
+            <div class="encabezado-pregunta">
+                <p class="texto-pregunta" id="p10-texto">10. Un interlocutor que dice: “Entiendo que estés enojado por el retraso del pago, yo también me sentiría así”, está aplicando:</p>
+                <button type="button" class="boton-audio" onclick="reproducirTexto('p10-texto')" title="Reproducir enunciado">
+                    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+            </div>
+            <ul class="opciones-lista">
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta10" value="A"><span id="p10-oA">A. Disuasión emocional.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p10-oA')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta10" value="B"><span id="p10-oB">B. Simetría afectiva.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p10-oB')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta10" value="C"><span id="p10-oC">C. Asertividad cognitiva.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p10-oC')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+                <li class="opcion-item">
+                    <label><input type="radio" name="pregunta10" value="D"><span id="p10-oD">D. Empatía.</span></label>
+                    <button type="button" class="boton-audio-mini" onclick="reproducirTexto('p10-oD')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.03z"/></svg></button>
+                </li>
+            </ul>
+            <div class="feedback-contenedor" id="feedback-10"></div>
+        </div>
+
+        <div class="seccion-acciones">
+            <button type="button" class="boton-validar" onclick="validarCuestionario()">Validar Cuestionario</button>
+        </div>
+    </form>
+
+    <div class="resultado-recuadro" id="recuadro-resultado">
+        <div class="resultado-titulo">Resultado de la Evaluación</div>
+        <div class="resultado-puntaje" id="puntaje-texto">0 / 10</div>
+        <p id="mensaje-final"></p>
+    </div>
+</div>
+
+<script>
+    function reproducirTexto(idElemento) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const texto = document.getElementById(idElemento).innerText;
+            const enunciacion = new SpeechSynthesisUtterance(texto);
+            enunciacion.lang = 'es-ES';
+            enunciacion.rate = 1.0;
+            window.speechSynthesis.speak(enunciacion);
+        } else {
+            alert("Lo sentimos, tu navegador no soporta la reproducción de voz artificial.");
+        }
+    }
+
+    function validarCuestionario() {
+        const tarjetas = document.querySelectorAll('.tarjeta-pregunta');
+        let puntajeCorrectas = 0;
+        const totalPreguntas = tarjetas.length;
+
+        tarjetas.forEach(tarjeta => {
+            const id = tarjeta.getAttribute('data-id');
+            const claveCorrecta = tarjeta.getAttribute('data-clave');
+            const opciones = tarjeta.querySelectorAll('input[type="radio"]');
+            let seleccionada = null;
+
+            opciones.forEach(opcion => {
+                const itemLista = opcion.closest('.opcion-item');
+                itemLista.classList.remove('opcion-correcta-resaltada', 'opcion-incorrecta-resaltada');
+                
+                if (opcion.checked) {
+                    seleccionada = opcion.value;
+                }
+            });
+
+            const contenedorFeedback = document.getElementById(`feedback-${id}`);
+            contenedorFeedback.style.display = 'block';
+
+            opciones.forEach(opcion => {
+                const itemLista = opcion.closest('.opcion-item');
+                if (opcion.value === claveCorrecta) {
+                    itemLista.classList.add('opcion-correcta-resaltada');
+                }
+            });
+
+            if (seleccionada === null) {
+                contenedorFeedback.className = 'feedback-contenedor feedback-incorrecto';
+                contenedorFeedback.innerText = `No respondida. La respuesta correcta es la opción ${claveCorrecta}.`;
+            } else if (seleccionada === claveCorrecta) {
+                puntajeCorrectas++;
+                contenedorFeedback.className = 'feedback-contenedor feedback-correcto';
+                contenedorFeedback.innerText = `¡Correcto! Has seleccionado la opción del documento oficial.`;
+            } else {
+                contenedorFeedback.className = 'feedback-contenedor feedback-incorrecto';
+                contenedorFeedback.innerText = `Incorrecto. Seleccionaste la ${seleccionada}. La respuesta correcta es la opción ${claveCorrecta}.`;
+                
+                opciones.forEach(opcion => {
+                    if (opcion.checked) {
+                        opcion.closest('.opcion-item').classList.add('opcion-incorrecta-resaltada');
+                    }
+                });
+            }
+        });
+
+        const recuadroResultado = document.getElementById('recuadro-resultado');
+        const textoPuntaje = document.getElementById('puntaje-texto');
+        const mensajeFinal = document.getElementById('mensaje-final');
+
+        recuadroResultado.style.display = 'block';
+        textoPuntaje.innerText = `${puntajeCorrectas} / ${totalPreguntas}`;
+
+        if (puntajeCorrectas === totalPreguntas) {
+            mensajeFinal.innerText = "¡Excelente desempeño! Has obtenido el puntaje máximo teórico según la pauta institucional.";
+        } else if (puntajeCorrectas >= 7) {
+            mensajeFinal.innerText = "Buen rendimiento. Has aprobado la revisión de conceptos fundamentales semanales.";
+        } else {
+            mensajeFinal.innerText = "Te recomendamos repasar los contenidos nucleares de la semana y volver a intentarlo.";
+        }
+
+        window.scrollTo({
+            top: recuadroResultado.offsetTop - 20,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>
